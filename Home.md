@@ -9,3 +9,23 @@ You simply download the MSIX-Power-Wrapper EXE file and rename it to something t
 - myappwrapper.exe
 - myappwrapper.exe.wrunconfig
 The myappwrapper.exe will look out for the wrunconfig file and load it when it is present.
+
+## The wrunconfig files
+The wrunconfig file is the configuration file of the wrapper and is written in XML. A configuration may look like this:
+`<?xml version="1.0" encoding="utf-8" ?>
+<config>
+  <Process>
+    <Filename>[APPDIR]\mymainapp.exe</Filename>
+    <WorkingDirectory>[APPDIR]</WorkingDirectory>
+    <UseShellExecute>true</UseShellExecute>
+    <Arguments>myargument [ARGS]</Arguments>
+  </Process>
+  <AppInstallerUpdateHandler>
+     <WaitForUpdateSearchToFinish>true</WaitForUpdateSearchToFinish>
+     <TreatAvailableUpdateAsMandatory>true</TreatAvailableUpdateAsMandatory>
+     <RestartOnMandatoryUpdate>true</RestartOnMandatoryUpdate>
+     <Message lang="default" caption="Update">Die Anwendung muss aktualisiert werden. Bitte warten...</Message>
+     <Message lang="en" caption="Update">The app needs to install an update. Please wait</Message>
+  </AppInstallerUpdateHandler>
+</config>`
+So each configuration starts with the config element and includes all the features you want to configure. In this case for example `Process` and `AppInstallerUpdateHandler`. It does not matter in which order you configure features.
