@@ -15,3 +15,20 @@ Process can be used to run a process. It is needed to run the wrapped applicatio
 <tr><td>WorkingDirectory</td><td>A path which specified the working directory of the application.</td></tr>
 <tr><td>Arguments</td><td>The arguments that should be passed to the application.</td></tr>
 </table>
+
+# Virtual File (Copy file)
+
+Virtual file is used to copy a file from one location to another. It is intended to be used to move initial configurations from the application folder to the user profile. You can use the variable [APPDIR] to reference the application directory and [APPDATA] to reference the users appdata folder.
+```
+<VirtualFile>
+  <File>[APPDIR]\myconfig.ini</File>
+  <Target>[APPDIR]\myconfig.ini</Target>
+  <Overwrite>1</Overwrite>
+</Process>
+```
+
+<table>
+<tr><td>File</td><td>The file that you want to copy. You can use the variable `[APPDIR]` to reference the application directory.</td></tr>
+<tr><td>Target</td><td>The location to which you want to copy the file. Use the variable `[APPDATA]` to reference the users appdata folder</td></tr>
+<tr><td>Overwrite</td><td>Should the file be overwritten if it already exists (Default is 0).</td></tr>
+</table>
