@@ -5,6 +5,7 @@ The MSIX-Power-Wrapper includes many features which are documented in this secti
 Process can be used to run a process. It is needed to run the wrapped application.
 ```
 <Process>
+  <ArgsSelector>Edit</ArgsSelector> <!-- Optional -->
   <Filename>[APPDIR]\mymainapp.exe</Filename>
   <WorkingDirectory>[APPDIR]</WorkingDirectory>
   <Arguments>myargument [ARGS]</Arguments>
@@ -14,6 +15,7 @@ Process can be used to run a process. It is needed to run the wrapped applicatio
 <tr><td>Filename</td><td>The path to the EXE file you would like to run. This file can be in your package or somewhere else on the filesystem.</td></tr>
 <tr><td>WorkingDirectory</td><td>A path which specified the working directory of the application.</td></tr>
 <tr><td>Arguments</td><td>The arguments that should be passed to the application.</td></tr>
+<tr><td>ArgsSelector</td><td>This can be used to provide multiple Process elements and making the executing dependent on a special argument that is provided to the wrapper. To run the specific exe within the sample you would need to provide the parameter `[ARGSSELECTOR|Edit]` within the command line and use `[RESOLVED_ARGS]` within the arguments to make sure the parameter is not provided to the final application.</td></tr>
 </table>
 
 # Virtual File (Copy file)
