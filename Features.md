@@ -24,11 +24,11 @@ Virtual file is used to copy a file from one location to another. It is intended
   <File>[APPDIR]\myconfig.ini</File>
   <Target>[APPDIR]\myconfig.ini</Target>
   <Overwrite>1</Overwrite>
-</Process>
+</VirtualFile>
 ```
 
 <table>
 <tr><td>File</td><td>The file that you want to copy. You can use the variable `[APPDIR]` to reference the application directory.</td></tr>
 <tr><td>Target</td><td>The location to which you want to copy the file. Use the variable `[APPDATA]` to reference the users appdata folder</td></tr>
-<tr><td>Overwrite</td><td>Should the file be overwritten if it already exists (Default is 0).</td></tr>
+<tr><td>Overwrite</td><td>Should the file be overwritten if it already exists. Set this to 1 for enabled and 0 for disabled (Default is 0).</td></tr>
 </table>
