@@ -63,3 +63,25 @@ In this sample the application can access an environment variable called MYENVVA
 <tr><td>Name</td><td>The name of the environment variable.</td></tr>
 <tr><td>Value</td><td>The value of the environment variable.</td></tr>
 </table>
+
+# Registry Entry
+
+You can use this node to create registry settings within the virtualized MSIX registry for a user. You can use it to preset registry keys for the user and preconfigure your application. Existing keys will be set and non existing keys will be created. Please note the the virtualization will break if the registry path is available outside of the application.
+
+```
+  <RegistryEntry>
+    <Key>Software\Microsoft\Trace32</Key>
+    <Attribute>Register File Types</Attribute>
+    <Value>0</Value>
+    <Type>String</Type>
+    <Node>USER</Node>
+  </RegistryEntry>
+```
+In this sample we set the configuration of the CMTrace log tool so it does not show the dialog to register itself as the default log file viewer. The wrapper will preset this setting so that the main application consumes the value.
+<table>
+<tr><td>Key</td><td>The path to the key you want to set or create.</td></tr>
+<tr><td>Attribute</td><td>The attribute under the key you want to set or create.</td></tr>
+<tr><td>Value</td><td>The value of the attribute you want to set.</td></tr>
+<tr><td>Type</td><td>The data type of the attribute you want to create or set. This can be String for a text, DWord for a numeric value or Binary for binary data.</td></tr>
+<tr><td>Node</td><td>The registry hive you want to use. This should always be set to USER. To write machine registry keys use the MSIX registry.</td></tr>
+</table>
