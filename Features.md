@@ -22,13 +22,28 @@ Virtual file is used to copy a file from one location to another. It is intended
 ```
 <VirtualFile>
   <File>[APPDIR]\myconfig.ini</File>
-  <Target>[APPDIR]\myconfig.ini</Target>
+  <Target>[APPDATA]\myconfig.ini</Target>
   <Overwrite>1</Overwrite>
 </VirtualFile>
 ```
 
 <table>
 <tr><td>File</td><td>The file that you want to copy. You can use the variable `[APPDIR]` to reference the application directory.</td></tr>
-<tr><td>Target</td><td>The location to which you want to copy the file. Use the variable `[APPDATA]` to reference the users appdata folder</td></tr>
+<tr><td>Target</td><td>The target location to which you want to copy the file. Use the variable `[APPDATA]` to reference the users appdata folder</td></tr>
 <tr><td>Overwrite</td><td>Should the file be overwritten if it already exists. Set this to 1 for enabled and 0 for disabled (Default is 0).</td></tr>
+</table>
+
+# Virtual Folder (Copy folder)
+
+Virtual folder is used to copy a folder from one location to another. It is intended to be used to move initial configurations from the application folder to the user profile. You can use the variable [APPDIR] to reference the application directory and [APPDATA] to reference the users appdata folder.
+```
+<VirtualFolder>
+  <Folder>[APPDIR]\MyFolder</Folder>
+  <Target>[APPDATA]\MyFolder</Target>
+</VirtualFolder>
+```
+
+<table>
+<tr><td>Folder</td><td>The folder that you want to copy. You can use the variable `[APPDIR]` to reference the application directory.</td></tr>
+<tr><td>Target</td><td>The target location to which you want to copy the folder. Use the variable `[APPDATA]` to reference the users appdata folder</td></tr>
 </table>
