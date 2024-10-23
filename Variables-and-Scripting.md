@@ -13,7 +13,7 @@ To access environment variable you just write them between square brackets. All 
 You can reference arguments by using special keywords within the wrapper:
 ```
 [ARGS]: The argument string as it was given to the application.
-[RESOLVED_ARGS]: The argument string but all type of logic that was in it is resolved (You can use this to remove wrapper code within arguments).
+[RESOLVED_ARGS]: The argument string but all type of logic that was in it is resolved (You can use this to parse wrapper code within arguments).
 [ARGS|Argument]: This can be used to access a certain argument. In this case the value of the parameter argument is resolved.
 ```
 
