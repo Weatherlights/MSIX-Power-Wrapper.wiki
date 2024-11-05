@@ -87,3 +87,17 @@ In this sample we set the configuration of the CMTrace log tool so it does not s
 <tr><td>Type</td><td>The data type of the attribute you want to create or set. This can be String for a text, DWord for a numeric value or Binary for binary data.</td></tr>
 <tr><td>Node</td><td>The registry hive you want to use. This should always be set to USER. To write machine registry keys use the MSIX registry.</td></tr>
 </table>
+
+# AppInstaller Update Handler
+
+The AppInstaller Update Handler is used to control automatic updates through the AppInstaller file format. It can display a dialog when an update is available and show the progress to the enduser while also restarting the application as soon as the update is finished. This way you can make sure updates are installed before your application is launched.
+
+```
+  <AppInstallerUpdateHandler>
+     <WaitForUpdateSearchToFinish>true</WaitForUpdateSearchToFinish>
+     <TreatAvailableUpdateAsMandatory>true</TreatAvailableUpdateAsMandatory>
+     <RestartOnMandatoryUpdate>true</RestartOnMandatoryUpdate>
+     <Message lang="default" caption="Titeltext deiner Nachricht">Nachricht an den Benutzer mit dem Hinweis, dass seine Anwendung aktualisiert wird.</Message>
+     <Message lang="en" caption="Title of your message">Message to the user that shows him that the app is updating.</Message>
+  </AppInstallerUpdateHandler>
+```
