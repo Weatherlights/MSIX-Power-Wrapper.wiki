@@ -36,6 +36,8 @@ You can change the extension of a file by using the function `CHANGEEXTENSION`.
 
 You can retrive a specific value from the registry by using the function `RETRIVEFROMREGISTRY`. The function retrives a value from the registry if it is set or returns a default value if the registry entry can does not exist.
 
+`RETRIVEFROMREGISTRY` is usefull to apply policy settings that are configured by a group policy or a mobile device management solution like Microsoft Intune.
+
 ## Parameters
 `[RETRIVEFROMREGISTRY|Registry Hive|Registry Key|Attribute|Default Value]`
 
