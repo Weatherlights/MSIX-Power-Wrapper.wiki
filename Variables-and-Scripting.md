@@ -31,3 +31,20 @@ You can change the extension of a file by using the function `CHANGEEXTENSION`.
 ```
 [CHANGEEXTENSION|Path to the file|newext]: This change the extension of the referenced file to .newext.
 ```
+
+# Read value from registry
+
+You can retrive a specific value from the registry by using the function `RETRIVEFROMREGISTRY`. The function retrives a value from the registry if it is set or returns a default value if the registry entry can does not exist.
+
+## Parameters
+`[RETRIVEFROMREGISTRY|Registry Hive|Registry Key|Attribute|Default Value]`
+
+* Registry Hive: This can be HKLM if the registry hive the HKEY_LOCAL_MACHINE or HKCU for HKEY_CURRENT_USER.
+* Registry Key: The path to the key within the registry hive.
+* Attribute: The attribute under the specified registry key.
+* Default Value: A value that is returned if the value can not be retrived.
+
+## Sample
+```
+[RETRIVEFROMREGISTRY|HKCU|SOFTWARE\Policies\MyApp\MyConfig|MyAttribute|DefaultValue]: This function will retrive the attribute `MyAttribute` from the registry key `HKEY_CURRENT_USER\SOFTWARE\Policies\MyApp\MyConfig`. If the value is not defined the function will return the value `DefaultValue`.
+```
