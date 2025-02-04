@@ -16,7 +16,7 @@ Process can be used to run a process. It is needed to run the wrapped applicatio
 <tr><td>WorkingDirectory</td><td>A path which specified the working directory of the application.</td></tr>
 <tr><td>Arguments</td><td>The arguments that should be passed to the application.</td></tr>
 <tr><td>ArgsSelector</td><td>This can be used to provide multiple Process elements and making the executing dependent on a special argument that is provided to the wrapper. To run the specific exe within the sample you would need to provide the parameter `[ARGSSELECTOR|Edit]` within the command line and use `[RESOLVED_ARGS]` within the arguments to make sure the parameter is not provided to the final application.</td></tr>
-<tr><td>WaitForExit</td><td>Normally the wrapper waits for the application to exit before it continues. With setting ``WaitForExit`` to ``false`` the wrapper continues its execution. If all processes have ``WaitForExit`` set to ``false`` the wrapper will not execute post execution tasks. If the value is not set the wrapper will wait for the process to finish.</td></tr>
+<tr><td>WaitForExit</td><td>Normally the wrapper waits for the application to exit before it continues. With setting `WaitForExit` to `false` the wrapper continues its execution. If all processes have `WaitForExit`` set to `false` the wrapper will not execute post execution tasks. If the value is not set the wrapper will wait for the process to finish.</td></tr>
 </table>
 
 # Virtual File (Copy file)
