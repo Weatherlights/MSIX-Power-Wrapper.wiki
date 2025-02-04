@@ -9,6 +9,7 @@ Process can be used to run a process. It is needed to run the wrapped applicatio
   <Filename>[APPDIR]\mymainapp.exe</Filename>
   <WorkingDirectory>[APPDIR]</WorkingDirectory>
   <Arguments>myargument [ARGS]</Arguments>
+  <WaitForExit>true</WaitForExit>
 </Process>
 ```
 <table>
