@@ -103,3 +103,10 @@ The AppInstaller Update Handler is used to control automatic updates through the
      <Message lang="en" caption="Title of your message">Message to the user that shows him that the app is updating.</Message>
   </AppInstallerUpdateHandler>
 ```
+In this sample the application start will be paused if an update is available and an update is enforced since all updates are treated as mandatory. When the update is installed the app will restart and start with the update. The user will be notified about the update in english if his operating system is using the english language and for all other cases the message will be displayed in german.
+<table>
+<tr><td>WaitForUpdateSearchToFinish</td><td>If this is set to true the application start is paused until the update is applied. Otherwise the update will be applied when the app closes.</td></tr>
+<tr><td>TreatAvailableUpdateAsMandatory</td><td>This should be set to true so all updates will be enforced.</td></tr>
+<tr><td>RestartOnMandatoryUpdate</td><td>If this is set to true the app will be restarted when the update has been installed.</td></tr>
+<tr><td>Message</td><td>Here you can display a message to the user during a mandatory update. You can use the lang attribute to specify on what operating system language the message should display. Use lang="default" as a fallback language.</td></tr></tr>
+</table>
