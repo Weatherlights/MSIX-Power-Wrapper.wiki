@@ -110,3 +110,25 @@ In this sample the application start will be paused if an update is available an
 <tr><td>RestartOnMandatoryUpdate</td><td>If this is set to true the app will be restarted when the update has been installed.</td></tr>
 <tr><td>Message</td><td>Here you can display a message to the user during a mandatory update. You can use the lang attribute to specify on what operating system language the message should display. Use lang="default" as a fallback language.</td></tr></tr>
 </table>
+
+# Roaming Profile
+
+This feature is available with version 1.1.0.0 and higher.
+
+With the Roaming Profile feature it is possible to enhance your application with configurations that roam across multiple machines so user can roam their configuration to other machines. The feature will copy a file from a given location to the app data folder where the wrapped application awaits it and write it back when the wrapped application is closed. Currently this feature only supports file based configuration.
+
+```
+  <RoamingProfile>
+     <Enabled>TRUE</Enabled>
+     <ProfileFilePath>[APPDATA]\MyApp\myconfig.ini</ProfileFilePath>
+     <RemoteStoragePath>[ONEDRIVECOMMERCIAL]\Roaming\MyApp\</RemoteStoragePath>
+     <PathThatNeedsToExist>[ONEDRIVECOMMERCIAL]</PathThatNeedsToExist>
+  </RoamingProfile>
+```
+In this sample the wrapped application stores its configuration in the file %APPDATA%\MyApp\myconfig.ini. The wrapper will copy the file to OneDrive for Business when the wrapped application exits and reload it from there when the wrapper starts. The configuration will only take effect when OneDrive for Business has been setup successfully (the %ONEDRIVECOMMERCIAL% environment variable is available).
+<table>
+<tr><td>Enabled</td><td>If this is set to true the configuration takes effect. This can either be true or a value referenced by another function. You can use [RETRIVEFROMREGISTRY](https://github.com/Weatherlights/MSIX-Power-Wrapper/wiki/Variables-and-Scripting#read-value-from-registry) to load this value from the registry and deploy a configuration using a [custom ADMX template](https://learn.microsoft.com/en-us/mem/intune/configuration/administrative-templates-import-custom).</td></tr>
+<tr><td>ProfileFilePath</td><td>This is the path to the location of the configuration file from the wrapped application.</td></tr>
+<tr><td>RemoteStoragePath</td><td>This is the path of the directory where the configuration file from the wrapped application should be roamed. You can use OneDrive for Business here to roam a configuration file to another machine. If the directory does not exist it will be created.</td></tr>
+<tr><td>PathThatNeedsToExist</td><td>This is a path that needs to be available before the configuration takes effect. You can use this with the %ONEDRIVECOMMERCIAL% variable to ensure that OneDrive for Business has been setup before a configuration file gets roamed.</td></tr></tr>
+</table>
