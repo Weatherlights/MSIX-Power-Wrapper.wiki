@@ -115,7 +115,7 @@ In this sample the application start will be paused if an update is available an
 
 This feature is available with version 1.1.0.0 and higher.
 
-With the Roaming Profile feature it is possible to enhance your application with configurations that roam across multiple machines so user can roam their configuration to other machines. The feature will copy a file from a given location to the app data folder where the wrapped application awaits it and write it back when the wrapped application is closed. Currently this feature only supports file based configuration.
+With the Roaming Profile feature it is possible to enhance your application with configurations that roam across multiple machines so a user can roam their configuration to other machines (a little bit like UE-V). The feature will copy a file from a given location to the app data folder where the wrapped application awaits it and write it back when the wrapped application is closed. Currently this feature only supports file based configuration.
 
 ```
   <RoamingProfile>
